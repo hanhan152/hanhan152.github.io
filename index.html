@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>搞钱人格测试 · Money-Making Personality Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Archivo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f4f1ea; --surface:#ffffff; --surface2:#fffdf6; --ink:#171512; --muted:#6f6a5e; --line:#171512;
+--yellow:#ffc91a; --yellow-soft:#fff3c4;
+--a:#0f766e; --a-bg:#e6f4f1;
+--b:#c2410c; --b-bg:#fdeee6;
+--c:#1d4ed8; --c-bg:#e8eefc;
+--d:#5b4a12; --d-bg:#f7ecc8;
+--shadow:6px 6px 0 #171512;
+--radius:20px;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#161511; --surface:#22211c; --surface2:#26241e; --ink:#f5f1e6; --muted:#b6af9d; --line:#f5f1e6;
+--yellow:#ffc91a; --yellow-soft:#3a3312;
+--a:#2dd4bf; --a-bg:#12312d;
+--b:#fb923c; --b-bg:#3a2312;
+--c:#93b4ff; --c-bg:#1c2a52;
+--d:#facc15; --d-bg:#3a3312;
+--shadow:6px 6px 0 #000;
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+.wrap{max-width:540px;margin:0 auto;padding:18px 16px 40px}
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-weight:900;letter-spacing:.02em;font-size:15px;display:flex;align-items:center;gap:8px}
+.brand-badge{background:var(--yellow);border:2px solid var(--line);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:16px;color:#171512;flex:none}
+.lang-switch{display:flex;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.lang-switch button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;cursor:pointer;color:var(--muted)}
+.lang-switch button.active{background:var(--ink);color:var(--bg)}
+/* screens */
+.screen{display:none}
+.screen.active{display:block;animation:pop.28s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.screen.active{animation:none}}
+/* intro */
+.hero{background:var(--yellow);border:2.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px 22px 22px;color:#171512}
+.hero-kicker{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.14em;font-size:11px;text-transform:uppercase;opacity:.75}
+.hero h1{font-size:34px;line-height:1.15;font-weight:900;margin:10px 0 10px;letter-spacing:-.01em}
+.hero p{margin:0;font-size:15px;line-height:1.7;font-weight:500}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.hero-meta span{background:#171512;color:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+.types-preview{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type-chip{background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 13px}
+.type-chip b{display:block;font-size:14px}
+.type-chip span{font-size:12px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+.cta{width:100%;margin-top:20px;background:var(--ink);color:var(--bg);border:2.5px solid var(--line);border-radius:16px;padding:16px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.22)}
+.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(0,0,0,.22)}
+.disclaimer{margin-top:14px;text-align:center;font-size:12px;line-height:1.6;color:var(--muted);padding:0 8px}
+.how{margin-top:18px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:16px}
+.how h2{font-size:14px;margin:0 0 8px}
+.how p{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}
+/* quiz */
+.progress-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:10px}
+.progress-track{display:flex;gap:5px;margin-bottom:20px}
+.seg{flex:1;height:8px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--yellow);transition:width.25s}
+.seg.done i{width:100%}
+.q-card{background:var(--surface);border:2.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px 18px}
+.q-num{font-family:Archivo,sans-serif;font-weight:900;font-size:13px;letter-spacing:.1em;color:var(--muted)}
+.q-text{font-size:21px;line-height:1.45;font-weight:900;margin:8px 0 18px}
+.options{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface2);border:2px solid var(--line);border-radius:16px;padding:14px 14px;cursor:pointer;color:var(--ink)}
+.opt:active{transform:scale(.99)}
+.opt:hover{border-color:var(--line);background:var(--yellow-soft)}
+.opt.letter{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;font-size:14px;background:var(--surface)}
+.opt[data-k="A"].letter{background:var(--a-bg)}.opt[data-k="B"].letter{background:var(--b-bg)}
+.opt[data-k="C"].letter{background:var(--c-bg)}.opt[data-k="D"].letter{background:var(--d-bg)}
+.opt.txt{font-size:15px;line-height:1.55;font-weight:600;padding-top:4px}
+.back-btn{margin-top:14px;background:none;border:0;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;padding:8px 4px}
+.back-btn:disabled{opacity:.35;cursor:default}
+/* result */
+.result-label{text-align:center;font-weight:900;letter-spacing:.12em;font-size:12px;color:var(--muted);margin:4px 0 12px;text-transform:uppercase}
+.result-card{border:2.5px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+.result-head{padding:24px 20px 20px;color:#171512}
+.result-head.en{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.08em;font-size:11px;text-transform:uppercase;opacity:.7}
+.result-head h2{font-size:32px;line-height:1.15;margin:8px 0 6px;font-weight:900}
+.result-head.slogan{font-size:17px;font-weight:800;line-height:1.5}
+.rh-A{background:#a7e8df}.rh-B{background:#ffd2b3}.rh-C{background:#bfd2ff}.rh-D{background:#ffe98a}
+.result-body{padding:20px}
+.block{margin-bottom:16px}
+.block:last-child{margin-bottom:0}
+.block h3{font-size:12px;letter-spacing:.08em;margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.block h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--line);flex:none}
+.block p{margin:0;font-size:15px;line-height:1.75}
+.mix{margin-top:18px;border-top:1.5px dashed var(--muted);padding-top:16px}
+.mix h3{font-size:12px;letter-spacing:.08em;margin:0 0 10px;color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:86px 1fr 22px;gap:10px;align-items:center;font-size:12px;font-weight:700;margin-bottom:7px}
+.bar{height:9px;border-radius:999px;background:var(--bg);border:1.5px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%}
+.result-foot{padding:0 20px 20px;font-size:12px;line-height:1.6;color:var(--muted)}
+.actions{display:grid;gap:10px;margin-top:18px}
+.btn-primary{background:var(--yellow);color:#171512;border:2.5px solid var(--line);border-radius:16px;padding:15px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:4px 4px 0 var(--line)}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:14px;font-weight:800;font-size:15px;cursor:pointer}
+.save-hint{text-align:center;font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#171512;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.others{margin-top:22px}
+.others h3{font-size:14px;margin:0 0 10px}
+.others-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:380px){.hero h1{font-size:29px}.q-text{font-size:19px}.types-preview,.others-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+<div class="brand"><span class="brand-badge">¥</span><span data-i18n="brand">搞钱人格测试</span></div>
+<div class="lang-switch" role="group" aria-label="Language">
+<button id="langZh" class="active" type="button">中文</button>
+<button id="langEn" type="button">English</button>
+</div>
+</div>
+
+<!-- INTRO -->
+<section id="screenIntro" class="screen active">
+<div class="hero">
+<div class="hero-kicker">Personality Quiz · 8 Questions</div>
+<h1 data-i18n="title">你是哪种搞钱人格？</h1>
+<p data-i18n="subtitle">8 道题，测出你天生更适合靠什么赚钱：挖洞、做内容、选品，还是稳稳来。不用算分，点完直接出结果卡。</p>
+<div class="hero-meta"><span data-i18n="meta1">共 8 题</span><span data-i18n="meta2">约 1 分钟</span><span data-i18n="meta3">结果可截图</span></div>
+</div>
+
+<div class="types-preview" id="typesPreview"></div>
+
+<button class="cta" id="startBtn" type="button"><span data-i18n="start">开始测试 →</span></button>
+<p class="disclaimer" data-i18n="disclaimer">娱乐测试，仅供参考，不是心理测评，也不是赚钱承诺。</p>
+
+<div class="how">
+<h2 data-i18n="howTitle">怎么测？</h2>
+<p data-i18n="howText">每题选最像你的一个答案，别想太多，凭第一反应选。选完 8 题会自动计分，出现最多的类型就是你的搞钱人格；平票时看第 7 题的答案定。</p>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section id="screenQuiz" class="screen">
+<div class="progress-row"><span id="progressText">1 / 8</span><span data-i18n="pickOne">选最像你的一个</span></div>
+<div class="progress-track" id="progressTrack"></div>
+<div class="q-card">
+<div class="q-num" id="qNum">QUESTION 01</div>
+<div class="q-text" id="qText"></div>
+<div class="options" id="options"></div>
+</div>
+<button class="back-btn" id="backBtn" type="button">← <span data-i18n="back">上一题</span></button>
+</section>
+
+<!-- RESULT -->
+<section id="screenResult" class="screen">
+<p class="result-label" data-i18n="yourResult">你的搞钱人格是</p>
+<article class="result-card" id="resultCard">
+<div class="result-head" id="resultHead">
+<div class="en" id="resultEn"></div>
+<h2 id="resultName"></h2>
+<div class="slogan" id="resultSlogan"></div>
+</div>
+<div class="result-body">
+<div class="block"><h3 data-i18n="lblStrength">你的优点</h3><p id="resultStrength"></p></div>
+<div class="block"><h3 data-i18n="lblBlind">你的盲区</h3><p id="resultBlind"></p></div>
+<div class="block"><h3 data-i18n="lblNext">下一步建议</h3><p id="resultNext"></p></div>
+<div class="mix"><h3 data-i18n="lblMix">你的答案分布</h3><div id="mixBars"></div></div>
+</div>
+<p class="result-foot" data-i18n="disclaimer">娱乐测试，仅供参考，不是心理测评，也不是赚钱承诺。</p>
+</article>
+
+<div class="actions">
+<button class="btn-primary" id="copyBtn" type="button"><span data-i18n="copyResult">复制结果文案，去评论区晒一晒</span></button>
+<button class="btn-ghost" id="retakeBtn" type="button"><span data-i18n="retake">再测一次</span></button>
+</div>
+<p class="save-hint" data-i18n="saveHint">想发视频 / 帖子？直接截屏上面这张结果卡就行。</p>
+
+<div class="others">
+<h3 data-i18n="otherTypes">其他 3 种人格长这样</h3>
+<div class="others-grid" id="othersGrid"></div>
+</div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var I18N = {
+zh: {
+brand: "搞钱人格测试",
+title: "你是哪种搞钱人格？",
+subtitle: "8 道题，测出你天生更适合靠什么赚钱：挖洞、做内容、选品，还是稳稳来。不用算分，点完直接出结果卡。",
+meta1: "共 8 题", meta2: "约 1 分钟", meta3: "结果可截图",
+start: "开始测试 →",
+disclaimer: "娱乐测试，仅供参考，不是心理测评，也不是赚钱承诺。",
+howTitle: "怎么测？",
+howText: "每题选最像你的一个答案，别想太多，凭第一反应选。选完 8 题会自动计分，出现最多的类型就是你的搞钱人格；平票时看第 7 题的答案定。",
+pickOne: "选最像你的一个", back: "上一题",
+yourResult: "你的搞钱人格是",
+lblStrength: "你的优点", lblBlind: "你的盲区", lblNext: "下一步建议", lblMix: "你的答案分布",
+copyResult: "复制结果文案，去评论区晒一晒", retake: "再测一次",
+saveHint: "想发视频 / 帖子？直接截屏上面这张结果卡就行。",
+otherTypes: "其他 3 种人格长这样",
+copied: "已复制，去粘贴晒结果吧", copyFail: "复制失败，截屏也可以",
+copyTpl: function(name, slogan){ return "我测出来是——" + slogan + " 你是哪种搞钱人格？";}
+},
+en: {
+brand: "Money Personality Test",
+title: "What Kind of Money-Making Personality Are You?",
+subtitle: "8 questions to find out how you're wired to earn: hunting bugs, making content, picking products, or playing it steady. No manual scoring — tap through and get your result card.",
+meta1: "8 questions", meta2: "About 1 minute", meta3: "Screenshot-friendly",
+start: "Start the test →",
+disclaimer: "For entertainment only, not a psychological assessment, and not a promise of earnings.",
+howTitle: "How it works",
+howText: "Pick the answer that sounds most like you — go with your first instinct. After 8 questions your answers are tallied automatically; the most-picked type is your result. Ties are broken by your answer to Question 7.",
+pickOne: "Pick the one most like you", back: "Back",
+yourResult: "Your money-making personality is",
+lblStrength: "Your strengths", lblBlind: "Your blind spot", lblNext: "Your next step", lblMix: "Your answer mix",
+copyResult: "Copy your result to share it", retake: "Retake the test",
+saveHint: "Want to post it? Just screenshot the result card above.",
+otherTypes: "The other 3 types",
+copied: "Copied — paste it and share your result", copyFail: "Copy failed — a screenshot works too",
+copyTpl: function(name, slogan){ return "I got [" + name + "] — " + slogan + " What's your money-making personality?";}
+}
+};
+
+var QUESTIONS = {
+zh: [
+{ q: "周末空出半天，你最想干嘛？", o: ["找个授权靶场练手，复现一个小漏洞", "拍一条、剪一条短视频", "去闲鱼 / 小红书逛选品、比价", "整理账本，复盘上周收支"]},
+{ q: "刷到一个赚钱帖子，你第一反应是？", o: ["先看它有没有授权、范围对不对", "先想这选题我能不能拍出来", "先算成本、运费、退货率", "先看风险，是不是要垫钱"]},
+{ q: "做一件事卡住了，你会？", o: ["查文档、换思路再复现一次", "换个角度重拍 / 重写", "换个品、换个标题再试", "停下来列清单，算投入产出"]},
+{ q: "你最受不了哪种工作？", o: ["没规则、瞎测试", "做了没人看", "囤货压钱", "没计划、随时改"]},
+{ q: "拿到 1000 块启动资金，你先干嘛？", o: ["买工具 / 靶场，学新技术", "买灯、支架、剪辑会员", "进一小批货试水", "先存着，做个小预算表"]},
+{ q: "朋友找你合作，你最在意什么？", o: ["分工和规则清不清楚", "内容谁说了算", "利润怎么分、谁垫钱", "退出机制、风险谁担"]},
+{ q: "哪句话最像你？", o: ["先验证，再下结论", "先发出来，再优化", "先小批量试，再放大", "先算清楚，再动手"]},
+{ q: "长期你想靠什么吃饭？", o: ["靠技术吃饭，越挖越稳", "靠内容涨粉、接单变现", "靠选品卖货、薄利多销", "靠副业组合和复利，稳稳地赚"]}
+],
+en: [
+{ q: "It's the weekend and you have half a day free. What would you most like to do?", o: ["Practice in an authorized lab and reproduce a small vulnerability", "Film and edit a short video", "Browse Xianyu / Xiaohongshu to scout products and compare prices", "Organize your ledger and review last week's income and spending"]},
+{ q: "You see a post about making money. What's your first reaction?", o: ["Check whether it's authorized and what the scope is", "Wonder if I could turn this topic into a video", "Work out the costs, shipping, and return rate", "Check the risks — do I need to put money upfront?"]},
+{ q: "You get stuck on something. What do you do?", o: ["Read the docs and try to reproduce it another way", "Reshoot / rewrite it from a different angle", "Try a different product or a different title", "Stop, make a checklist, and weigh the input vs. output"]},
+{ q: "What kind of work frustrates you the most?", o: ["No rules, testing blindly", "Putting in the work and getting no views", "Inventory tying up my cash", "No plan, everything changing on the fly"]},
+{ q: "You get ¥1,000 in startup money. What's your first move?", o: ["Buy tools / lab access and learn a new skill", "Buy a light, a stand, and an editing membership", "Buy a small batch of stock to test the waters", "Save it for now and make a small budget"]},
+{ q: "A friend wants to team up with you. What matters most to you?", o: ["Whether roles and rules are clear", "Who has the final say on content", "How profit is split and who fronts the money", "The exit plan and who bears the risk"]},
+{ q: "Which line sounds most like you?", o: ["Verify first, then conclude", "Post first, then improve", "Test small, then scale", "Calculate first, then act"]},
+{ q: "Long term, how do you want to earn a living?", o: ["Earn with technical skills — steadier the deeper I dig", "Grow an audience with content and monetize through gigs", "Pick and sell products — small margins, high volume", "Combine side hustles and compound steadily"]}
+]
+};
+
+var RESULTS = {
+zh: {
+A: { name: "挖洞型", en: "BUG-HUNTING TYPE", slogan: "先验证，再下结论", strength: "细心、有证据意识，不容易被带偏。", blind: "容易在验证上花太久，迟迟不交结果。", next: "只在授权范围 / 公开靶场里练，先确认范围再动手，别碰没授权的真站。"},
+B: { name: "内容型", en: "CONTENT TYPE", slogan: "先发出来，再优化", strength: "行动快、网感好，不怕先丢脸。", blind: "容易追热点，账号没有自己的主线。", next: "先固定一个方向，每周发 3 条，先跑一个月再看数据，别等完美。"},
+C: { name: "选品型", en: "PRODUCT-PICKING TYPE", slogan: "先小批量试，再放大", strength: "算账清楚，对价格和退货敏感。", blind: "容易贪多，一次铺太多品。", next: "先从一件闲置 / 一件小货试起，跑通一件再加第二件，别先囤货。"},
+D: { name: "稳健型", en: "STEADY TYPE", slogan: "先算清楚，再动手", strength: "风险意识强，不容易被割。", blind: "容易算太久，错过动手时机。", next: "先做一张月度预算 + 副业清单，每月只试一个小方向，限定投入上限。"}
+},
+en: {
+A: { name: "Bug-Hunting Type", en: "TYPE A", slogan: "Verify first, then conclude.", strength: "Careful and evidence-minded — not easily led astray.", blind: "Can spend too long verifying and delay delivering results.", next: "Practice only within authorized scope / public labs. Confirm the scope before you start — never touch real sites without authorization."},
+B: { name: "Content Type", en: "TYPE B", slogan: "Post first, then improve.", strength: "Fast to act, good instincts for what works online, not afraid to start imperfect.", blind: "Can chase trends and lose a clear direction for the account.", next: "Lock in one direction, post 3 times a week, and run it for a month before judging the data. Don't wait for perfect."},
+C: { name: "Product-Picking Type", en: "TYPE C", slogan: "Test small, then scale.", strength: "Sharp with numbers, sensitive to price and returns.", blind: "Can get greedy and list too many products at once.", next: "Start with one second-hand item / one small product. Get one working end to end before adding a second — don't stock up first."},
+D: { name: "Steady Type", en: "TYPE D", slogan: "Calculate first, then act.", strength: "Strong risk awareness — not easily taken advantage of.", blind: "Can calculate for too long and miss the moment to act.", next: "Make a monthly budget + side-hustle list. Try just one small direction per month, with a clear spending cap."}
+}
+};
+
+var KEYS = ["A", "B", "C", "D"];
+var COLORS = { A: "var(--a)", B: "var(--b)", C: "var(--c)", D: "var(--d)"};
+var lang = "zh";
+var current = 0;
+var answers = [];
+var lastResult = null;
+
+var screens = { intro: document.getElementById("screenIntro"), quiz: document.getElementById("screenQuiz"), result: document.getElementById("screenResult")};
+function show(name){
+Object.keys(screens).forEach(function(k){ screens[k].classList.toggle("active", k === name);});
+window.scrollTo({ top: 0, behavior: "smooth"});
+}
+function t(key){ return I18N[lang][key];}
+
+function applyI18n(){
+document.querySelectorAll("[data-i18n]").forEach(function(el){
+var k = el.getAttribute("data-i18n");
+if (I18N[lang][k]) el.textContent = I18N[lang][k];
+});
+document.documentElement.lang = lang === "zh"? "zh-CN": "en";
+document.getElementById("langZh").classList.toggle("active", lang === "zh");
+document.getElementById("langEn").classList.toggle("active", lang === "en");
+renderPreview();
+if (screens.quiz.classList.contains("active")) renderQuestion();
+if (screens.result.classList.contains("active") && lastResult) renderResult(lastResult.key, lastResult.counts);
+}
+
+function renderPreview(){
+var box = document.getElementById("typesPreview");
+box.innerHTML = "";
+KEYS.forEach(function(k){
+var r = RESULTS[lang][k];
+var div = document.createElement("div");
+div.className = "type-chip";
+div.innerHTML = '<b><span class="dot" style="background:' + COLORS[k] + '"></span>' + r.name + '</b><span>' + r.slogan + '</span>';
+box.appendChild(div);
+});
+var ob = document.getElementById("othersGrid");
+ob.innerHTML = "";
+KEYS.forEach(function(k){
+var r = RESULTS[lang][k];
+var div = document.createElement("div");
+div.className = "type-chip";
+div.innerHTML = '<b><span class="dot" style="background:' + COLORS[k] + '"></span>' + r.name + '</b><span>' + r.slogan + '</span>';
+ob.appendChild(div);
+});
+}
+
+function renderProgress(){
+var track = document.getElementById("progressTrack");
+track.innerHTML = "";
+for (var i = 0; i < 8; i++){
+var s = document.createElement("div");
+s.className = "seg" + (i < current || (i === current && answers[current])? " done": (i === current? " done": ""));
+if (i <= current) s.classList.add("done");
+s.innerHTML = "<i></i>";
+track.appendChild(s);
+}
+document.getElementById("progressText").textContent = (current + 1) + " / 8";
+}
+
+function renderQuestion(){
+renderProgress();
+var item = QUESTIONS[lang][current];
+document.getElementById("qNum").textContent = "QUESTION " + String(current + 1).padStart(2, "0");
+document.getElementById("qText").textContent = item.q;
+var box = document.getElementById("options");
+box.innerHTML = "";
+item.o.forEach(function(text, idx){
+var btn = document.createElement("button");
+btn.type = "button"; btn.className = "opt"; btn.setAttribute("data-k", KEYS[idx]);
+btn.innerHTML = '<span class="letter">' + KEYS[idx] + '</span><span class="txt"></span>';
+btn.querySelector(".txt").textContent = text;
+btn.addEventListener("click", function(){ pick(KEYS[idx]);});
+box.appendChild(btn);
+});
+document.getElementById("backBtn").disabled = current === 0;
+}
+
+function pick(key){
+answers[current] = key;
+if (current < 7){ current++; renderQuestion();}
+else { finish();}
+}
+
+function finish(){
+var counts = { A: 0, B: 0, C: 0, D: 0};
+answers.forEach(function(a){ if (a) counts[a]++;});
+var max = Math.max(counts.A, counts.B, counts.C, counts.D);
+var winners = KEYS.filter(function(k){ return counts[k] === max;});
+var winner = winners.length === 1? winners[0]: (answers[6] || winners[0]);
+lastResult = { key: winner, counts: counts};
+renderResult(winner, counts);
+show("result");
+}
+
+function renderResult(key, counts){
+var r = RESULTS[lang][key];
+var head = document.getElementById("resultHead");
+head.className = "result-head rh-" + key;
+document.getElementById("resultEn").textContent = r.en;
+document.getElementById("resultName").textContent = r.name;
+document.getElementById("resultSlogan").textContent = r.slogan;
+document.getElementById("resultStrength").textContent = r.strength;
+document.getElementById("resultBlind").textContent = r.blind;
+document.getElementById("resultNext").textContent = r.next;
+var mix = document.getElementById("mixBars");
+mix.innerHTML = "";
+KEYS.forEach(function(k){
+var rr = RESULTS[lang][k];
+var pct = Math.round((counts[k] / 8) * 100);
+var row = document.createElement("div");
+row.className = "bar-row";
+row.innerHTML = '<span>' + rr.name + '</span><div class="bar"><i style="width:' + pct + '%;background:' + COLORS[k] + '"></i></div><span>' + counts[k] + '</span>';
+mix.appendChild(row);
+});
+renderPreview();
+}
+
+function toast(msg){
+var el = document.getElementById("toast");
+el.textContent = msg; el.classList.add("show");
+setTimeout(function(){ el.classList.remove("show");}, 2200);
+}
+
+document.getElementById("startBtn").addEventListener("click", function(){
+current = 0; answers = []; renderQuestion(); show("quiz");
+});
+document.getElementById("backBtn").addEventListener("click", function(){
+if (current > 0){ current--; renderQuestion();}
+});
+document.getElementById("retakeBtn").addEventListener("click", function(){
+current = 0; answers = []; lastResult = null; show("intro");
+});
+document.getElementById("copyBtn").addEventListener("click", function(){
+if (!lastResult) return;
+var r = RESULTS[lang][lastResult.key];
+var text = I18N[lang].copyTpl(r.name, r.slogan);
+function done(ok){ toast(ok? t("copied"): t("copyFail"));}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ done(true);}, function(){ done(false);});
+} else {
+var ta = document.createElement("textarea");
+ta.value = text; document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done(true);} catch(e){ done(false);}
+document.body.removeChild(ta);
+}
+});
+document.getElementById("langZh").addEventListener("click", function(){ lang = "zh"; applyI18n();});
+document.getElementById("langEn").addEventListener("click", function(){ lang = "en"; applyI18n();});
+
+renderPreview();
+</script>
+</body>
+</html>
