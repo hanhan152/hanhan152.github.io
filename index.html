@@ -133,7 +133,7 @@ button{font:inherit}
 <div class="hero">
 <div class="hero-kicker">Personality Quiz · 8 Questions</div>
 <h1 data-i18n="title">你是哪种搞钱人格？</h1>
-<p data-i18n="subtitle">8 道题，测出你天生更适合靠什么赚钱：挖洞、做内容、选品，还是稳稳来。不用算分，点完直接出结果卡。</p>
+<p data-i18n="subtitle">8 道题，测出你天生更适合靠什么赚钱：狼一样冲、鹰一样看、蜜蜂一样攒，还是乌龟一样稳。不用算分，点完直接出结果卡。</p>
 <div class="hero-meta"><span data-i18n="meta1">共 8 题</span><span data-i18n="meta2">约 1 分钟</span><span data-i18n="meta3">结果可截图</span></div>
 </div>
 
@@ -197,7 +197,7 @@ var I18N = {
 zh: {
 brand: "搞钱人格测试",
 title: "你是哪种搞钱人格？",
-subtitle: "8 道题，测出你天生更适合靠什么赚钱：挖洞、做内容、选品，还是稳稳来。不用算分，点完直接出结果卡。",
+subtitle: "8 道题，测出你天生更适合靠什么赚钱：狼一样冲、鹰一样看、蜜蜂一样攒，还是乌龟一样稳。不用算分，点完直接出结果卡。",
 meta1: "共 8 题", meta2: "约 1 分钟", meta3: "结果可截图",
 start: "开始测试 →",
 disclaimer: "娱乐测试，仅供参考，不是心理测评，也不是赚钱承诺。",
@@ -215,7 +215,7 @@ copyTpl: function(name, slogan){ return "我测出来是——" + slogan + " 你
 en: {
 brand: "Money Personality Test",
 title: "What Kind of Money-Making Personality Are You?",
-subtitle: "8 questions to find out how you're wired to earn: hunting bugs, making content, picking products, or playing it steady. No manual scoring — tap through and get your result card.",
+subtitle: "8 questions to find out how you're wired to earn: charging like a wolf, watching like an eagle, building like a bee, or compounding like a tortoise. No manual scoring — tap through and get your result card.",
 meta1: "8 questions", meta2: "About 1 minute", meta3: "Screenshot-friendly",
 start: "Start the test →",
 disclaimer: "For entertainment only, not a psychological assessment, and not a promise of earnings.",
@@ -234,39 +234,39 @@ copyTpl: function(name, slogan){ return "I got [" + name + "] — " + slogan + "
 
 var QUESTIONS = {
 zh: [
-{ q: "周末空出半天，你最想干嘛？", o: ["找个授权靶场练手，复现一个小漏洞", "拍一条、剪一条短视频", "去闲鱼 / 小红书逛选品、比价", "整理账本，复盘上周收支"]},
-{ q: "刷到一个赚钱帖子，你第一反应是？", o: ["先看它有没有授权、范围对不对", "先想这选题我能不能拍出来", "先算成本、运费、退货率", "先看风险，是不是要垫钱"]},
-{ q: "做一件事卡住了，你会？", o: ["查文档、换思路再复现一次", "换个角度重拍 / 重写", "换个品、换个标题再试", "停下来列清单，算投入产出"]},
-{ q: "你最受不了哪种工作？", o: ["没规则、瞎测试", "做了没人看", "囤货压钱", "没计划、随时改"]},
-{ q: "拿到 1000 块启动资金，你先干嘛？", o: ["买工具 / 靶场，学新技术", "买灯、支架、剪辑会员", "进一小批货试水", "先存着，做个小预算表"]},
-{ q: "朋友找你合作，你最在意什么？", o: ["分工和规则清不清楚", "内容谁说了算", "利润怎么分、谁垫钱", "退出机制、风险谁担"]},
-{ q: "哪句话最像你？", o: ["先验证，再下结论", "先发出来，再优化", "先小批量试，再放大", "先算清楚，再动手"]},
-{ q: "长期你想靠什么吃饭？", o: ["靠技术吃饭，越挖越稳", "靠内容涨粉、接单变现", "靠选品卖货、薄利多销", "靠副业组合和复利，稳稳地赚"]}
+{ q: "发现一个赚钱机会，你第一反应是？", o: ["先冲再说，慢了就没了", "先盯着看，判断它是不是真的机会", "先算算每天能干多少，慢慢攒", "先放一放，看看别人做得怎么样再说"]},
+{ q: "手头有 1000 块启动资金，你先干嘛？", o: ["全压在一个最看好的机会上", "先调研一圈，只投最有把握的那一个", "拆成小份，每天投一点，边做边赚", "先存着，等一个足够稳的机会"]},
+{ q: "做一件事卡住了，你会？", o: ["换个打法继续冲，不撞南墙不回头", "退后一步，重新看全局找突破口", "每天啃一点，硬把它磨过去", "先停下来，等时机到了再动手"]},
+{ q: "你最受不了哪种赚钱方式？", o: ["磨磨蹭蹭，半天不见动静", "凭运气瞎蒙，看都不看就下注", "三天打鱼，两天晒网", "冒大风险，赢了暴富、输了归零"]},
+{ q: "朋友找你合作，你最在意什么？", o: ["他够不够拼，能不能一起冲", "他眼光准不准，会不会挑错方向", "他靠不靠谱，能不能天天坚持", "退出机制清不清楚，亏了怎么办"]},
+{ q: "哪句话最像你？", o: ["先冲了再说", "看准了再下手", "每天进步一点点", "慢就是快"]},
+{ q: "长期你想靠什么赚钱？", o: ["靠胆量和速度，抢别人不敢抢的机会", "靠眼光，专挑别人看不见的好机会", "靠勤快和坚持，一点点攒起来", "靠稳健和复利，越往后越轻松"]},
+{ q: "如果只能选一种赚钱节奏，你选？", o: ["快攻：三天打出一片天", "狙击：等一个，一击即中", "细水长流：每天都进账", "长期持有：越老越值钱"]}
 ],
 en: [
-{ q: "It's the weekend and you have half a day free. What would you most like to do?", o: ["Practice in an authorized lab and reproduce a small vulnerability", "Film and edit a short video", "Browse Xianyu / Xiaohongshu to scout products and compare prices", "Organize your ledger and review last week's income and spending"]},
-{ q: "You see a post about making money. What's your first reaction?", o: ["Check whether it's authorized and what the scope is", "Wonder if I could turn this topic into a video", "Work out the costs, shipping, and return rate", "Check the risks — do I need to put money upfront?"]},
-{ q: "You get stuck on something. What do you do?", o: ["Read the docs and try to reproduce it another way", "Reshoot / rewrite it from a different angle", "Try a different product or a different title", "Stop, make a checklist, and weigh the input vs. output"]},
-{ q: "What kind of work frustrates you the most?", o: ["No rules, testing blindly", "Putting in the work and getting no views", "Inventory tying up my cash", "No plan, everything changing on the fly"]},
-{ q: "You get ¥1,000 in startup money. What's your first move?", o: ["Buy tools / lab access and learn a new skill", "Buy a light, a stand, and an editing membership", "Buy a small batch of stock to test the waters", "Save it for now and make a small budget"]},
-{ q: "A friend wants to team up with you. What matters most to you?", o: ["Whether roles and rules are clear", "Who has the final say on content", "How profit is split and who fronts the money", "The exit plan and who bears the risk"]},
-{ q: "Which line sounds most like you?", o: ["Verify first, then conclude", "Post first, then improve", "Test small, then scale", "Calculate first, then act"]},
-{ q: "Long term, how do you want to earn a living?", o: ["Earn with technical skills — steadier the deeper I dig", "Grow an audience with content and monetize through gigs", "Pick and sell products — small margins, high volume", "Combine side hustles and compound steadily"]}
+{ q: "You spot a money-making opportunity. What's your first instinct?", o: ["Go for it now — if I'm slow, it's gone", "Watch it first and judge whether it's a real opportunity", "Work out how much I can do each day and build it up slowly", "Hold off and see how it works out for others first"]},
+{ q: "You get ¥1,000 in startup money. What's your first move?", o: ["Put it all on the one opportunity I believe in most", "Research first, then back only the surest bet", "Split it up, invest a little each day, earn as I go", "Save it and wait for a steady enough opportunity"]},
+{ q: "You get stuck on something. What do you do?", o: ["Switch tactics and keep charging — no turning back", "Step back, look at the whole picture, and find the opening", "Chip away at it a little every day until it's done", "Pause and wait until the moment is right"]},
+{ q: "What kind of money-making frustrates you the most?", o: ["Dawdling — nothing happening for ages", "Blind gambling on luck without looking first", "Working in bursts and then slacking off", "Huge risks — win big or lose everything"]},
+{ q: "A friend wants to team up with you. What matters most to you?", o: ["Whether they're hungry enough to charge ahead with me", "Whether their judgment is sharp — will they pick the wrong direction?", "Whether they're reliable enough to show up every day", "Whether the exit plan is clear — what happens if we lose?"]},
+{ q: "Which line sounds most like you?", o: ["Charge first, figure it out later", "Aim carefully, then strike", "A little better every day", "Slow is fast"]},
+{ q: "Long term, how do you want to earn a living?", o: ["Guts and speed — grabbing opportunities others won't dare to touch", "A sharp eye — spotting the good chances others can't see", "Hard work and persistence — building it up little by little", "Steady compounding — the longer it runs, the easier it gets"]},
+{ q: "If you could only pick one money-making rhythm, which would it be?", o: ["Blitz: make a name in three days", "Sniper: wait for the one shot and land it", "Steady stream: money coming in every day", "Hold long term: worth more the longer it lasts"]}
 ]
 };
 
 var RESULTS = {
 zh: {
-A: { name: "挖洞型", en: "BUG-HUNTING TYPE", slogan: "先验证，再下结论", strength: "细心、有证据意识，不容易被带偏。", blind: "容易在验证上花太久，迟迟不交结果。", next: "只在授权范围 / 公开靶场里练，先确认范围再动手，别碰没授权的真站。"},
-B: { name: "内容型", en: "CONTENT TYPE", slogan: "先发出来，再优化", strength: "行动快、网感好，不怕先丢脸。", blind: "容易追热点，账号没有自己的主线。", next: "先固定一个方向，每周发 3 条，先跑一个月再看数据，别等完美。"},
-C: { name: "选品型", en: "PRODUCT-PICKING TYPE", slogan: "先小批量试，再放大", strength: "算账清楚，对价格和退货敏感。", blind: "容易贪多，一次铺太多品。", next: "先从一件闲置 / 一件小货试起，跑通一件再加第二件，别先囤货。"},
-D: { name: "稳健型", en: "STEADY TYPE", slogan: "先算清楚，再动手", strength: "风险意识强，不容易被割。", blind: "容易算太久，错过动手时机。", next: "先做一张月度预算 + 副业清单，每月只试一个小方向，限定投入上限。"}
+A: { name: "狼性型", en: "WOLF TYPE", slogan: "先冲了再说", strength: "敢冲、行动快，机会出现时你永远是第一个动的。", blind: "容易冲过头，刹车踩得晚。", next: "冲之前先定一条止损线：最多亏多少、什么时候收手，写下来再动手。"},
+B: { name: "鹰眼型", en: "EAGLE-EYE TYPE", slogan: "看准了再下手", strength: "眼光毒，看机会比别人准，不容易被忽悠。", blind: "容易看太久，机会飞走了才后悔。", next: "给观察设个截止时间：看三天就必须动手，先小额试一次。"},
+C: { name: "蜜蜂型", en: "BEE TYPE", slogan: "每天进步一点点", strength: "勤快、稳定，每天都能交出一点成果。", blind: "容易只顾埋头干，忘了抬头看方向。", next: "每周留半天不干活，专门复盘：这周做的事，哪些真赚钱、哪些白忙。"},
+D: { name: "乌龟型", en: "TORTOISE TYPE", slogan: "慢就是快", strength: "稳、有耐心，不被短期波动带偏。", blind: "容易稳过头，钱躺在账上不动。", next: "每月拿一小笔“试错钱”去试一个新方向，亏了也不心疼，赚了就加码。"}
 },
 en: {
-A: { name: "Bug-Hunting Type", en: "TYPE A", slogan: "Verify first, then conclude.", strength: "Careful and evidence-minded — not easily led astray.", blind: "Can spend too long verifying and delay delivering results.", next: "Practice only within authorized scope / public labs. Confirm the scope before you start — never touch real sites without authorization."},
-B: { name: "Content Type", en: "TYPE B", slogan: "Post first, then improve.", strength: "Fast to act, good instincts for what works online, not afraid to start imperfect.", blind: "Can chase trends and lose a clear direction for the account.", next: "Lock in one direction, post 3 times a week, and run it for a month before judging the data. Don't wait for perfect."},
-C: { name: "Product-Picking Type", en: "TYPE C", slogan: "Test small, then scale.", strength: "Sharp with numbers, sensitive to price and returns.", blind: "Can get greedy and list too many products at once.", next: "Start with one second-hand item / one small product. Get one working end to end before adding a second — don't stock up first."},
-D: { name: "Steady Type", en: "TYPE D", slogan: "Calculate first, then act.", strength: "Strong risk awareness — not easily taken advantage of.", blind: "Can calculate for too long and miss the moment to act.", next: "Make a monthly budget + side-hustle list. Try just one small direction per month, with a clear spending cap."}
+A: { name: "Wolf Type", en: "TYPE A", slogan: "Charge first, figure it out later.", strength: "Bold and fast to act — when an opportunity appears, you're always the first to move.", blind: "Can charge too far and brake too late.", next: "Before charging, set a stop-loss line: how much you can afford to lose and when to pull out. Write it down first."},
+B: { name: "Eagle-Eye Type", en: "TYPE B", slogan: "Aim carefully, then strike.", strength: "A sharp eye — you judge opportunities better than most and aren't easily fooled.", blind: "Can watch too long and regret it once the opportunity flies away.", next: "Set a deadline for watching: decide within three days, then test with a small amount."},
+C: { name: "Bee Type", en: "TYPE C", slogan: "A little better every day.", strength: "Diligent and steady — you deliver a little result every single day.", blind: "Can get so busy working that you forget to check the direction.", next: "Take half a day each week off the grind to review: what actually earned money this week, and what was wasted effort."},
+D: { name: "Tortoise Type", en: "TYPE D", slogan: "Slow is fast.", strength: "Steady and patient — short-term noise doesn't shake you.", blind: "Can be too steady and leave money sitting idle.", next: "Each month, put a small \"experiment fund\" into one new direction. If it loses, no heartbreak; if it wins, add more."}
 }
 };
 
